@@ -1,0 +1,54 @@
+# Every constant in the project lives here.
+
+paths:
+  raw_csv: data/accepted_2007_to_2018Q4.csv
+  processed: data/processed          # parquet files
+  models: models                     # trained models and reference statistics
+  reports: monitoring/reports        # one JSON per monitored month
+  figures: docs/figures
+
+# Time windows (issue month, inclusive). See docs/decisions.md.
+windows:
+  fit:    ["2012-10", "2013-12"]     # models learn from these (bureau data is missing before)
+  valid:  ["2014-01", "2014-06"]     # tuning and early stopping
+  calib:  ["2014-07", "2014-12"]     # calibration, grade cut points, champion choice
+  oot:    ["2015-01", "2015-12"]     # out-of-time test, only reported on
+  replay: ["2016-01", "2018-12"]     # pretend production traffic
+
+target:
+  bad: [Charged Off, Default]
+  good: [Fully Paid]
+  early_default_months: 6            # last payment within this many months of issue
+
+seed: 42
+n_trials: 40                         # Optuna trials
+min_iv: 0.02                         # drop weaker features from the scorecard
+auc_floor:                           # tests fail below this out-of-time AUC
+  scorecard: 0.66
+  lightgbm: 0.68
+
+grades:
+  labels: [A, B, C, D, E, F, G]
+  quantiles: [0.10, 0.25, 0.45, 0.65, 0.82, 0.94]   # share of applicants below each cut
+
+points: {base_score: 600, base_odds: 50, pdo: 20}
+
+approval_rate: 0.70                  # default policy: approve the safest 70%
+
+monitoring:
+  psi_watch: 0.10
+  psi_action: 0.25
+  ks_drop: 0.05                      # absolute KS drop against the reference
+  label_lag_months: 12               # early-default labels arrive this much later
+
+retrain:
+  train_months: 36
+  holdout_months: 3
+  min_auc_gain: 0.002                # challenger must beat the champion by this much
+
+mlflow:                              # experiment tracking and model registry
+  enabled: true                      # or set CREDIT_RISK_MLFLOW=0
+  tracking_uri: mlflow.db            # SQLite file in the project root (MLFLOW_TRACKING_URI overrides)
+  artifacts: mlruns                  # logged models and files
+  experiment: credit-risk-pd
+  registered_model: credit-risk-pd

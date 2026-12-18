@@ -1,0 +1,25 @@
+# Raw and processed data are large and come from Kaggle: see "Reproduce it" in README.md
+data/
+.env
+.streamlit/secrets.toml
+
+# Trained models ARE committed (about 9 MB) so the app runs straight after cloning.
+# Only the backup a promotion leaves behind is kept out.
+models/previous_*
+
+# MLflow tracking store (local)
+mlruns/
+mlflow.db
+
+# Personal planning notes
+plan.md
+architecture.md
+Notes.txt
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
