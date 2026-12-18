@@ -99,7 +99,17 @@ CSS = """
   color: #64748b; font-size: .78rem; font-weight: 600;
   text-transform: uppercase; letter-spacing: .04em;
 }
-[data-testid="stMetricLabel"] p {white-space: normal;}
+[data-testid="stMetricLabel"] p {white-space: normal; word-break: normal; overflow-wrap: normal;}
+
+/* Production simulation: tiles wrap into as many equal columns as fit */
+.st-key-sim-tiles {
+  display: grid !important; gap: .75rem; align-items: stretch !important;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.st-key-sim-tiles > div {width: auto !important; min-width: 0; height: auto !important;
+  align-self: stretch !important;}
+.st-key-sim-tiles [data-testid="stMetric"] {height: 100%; box-sizing: border-box;}
+.st-key-sim-buttons {flex-wrap: wrap;}
 [data-testid="stMetricValue"] {font-weight: 700; color: #0f172a;}
 [data-testid="stMetricValue"] > div {overflow: visible; text-overflow: clip;}
 
@@ -207,7 +217,7 @@ def setup_page(title, subtitle, eyebrow="Credit risk model"):
         page_title=f"{title} · Credit risk",
         page_icon=":material/account_balance:",
         layout="wide",
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="auto",
     )
     st.markdown(CSS, unsafe_allow_html=True)
     sidebar()

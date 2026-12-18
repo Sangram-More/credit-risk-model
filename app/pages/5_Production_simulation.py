@@ -131,14 +131,15 @@ with st.container(border=True, key="card-1"):
             unsafe_allow_html=True,
         )
     with right:
-        b = st.columns(4)
-        b[0].button("⏮ Start", on_click=jump, args=(months[0],), width="stretch",
-                    disabled=i == 0)  # fmt: skip
-        b[1].button("◀ Back", on_click=step, args=(-1,), width="stretch", disabled=i == 0)
-        b[2].button("Next ▶", on_click=step, args=(1,), width="stretch",
-                    disabled=i == len(months) - 1, type="primary")  # fmt: skip
-        b[3].button("⏸ Pause" if st.session_state["playing"] else "▶ Play",
-                    on_click=toggle_play, width="stretch")  # fmt: skip
+        # Buttons keep their natural width and wrap to a second line on narrow screens
+        with st.container(horizontal=True, gap="small", key="sim-buttons"):
+            st.button("⏮", on_click=jump, args=(months[0],), disabled=i == 0,
+                      help=f"Back to {label(months[0])}")  # fmt: skip
+            st.button("◀ Back", on_click=step, args=(-1,), disabled=i == 0)
+            st.button("Next ▶", on_click=step, args=(1,), disabled=i == len(months) - 1,
+                      type="primary")  # fmt: skip
+            st.button("⏸ Pause" if st.session_state["playing"] else "▶ Play",
+                      on_click=toggle_play)  # fmt: skip
         st.select_slider(
             "Jump to month", options=months, key="sim_month", format_func=label,
             label_visibility="collapsed",
@@ -174,28 +175,30 @@ last_review = reviews[-1] if reviews else None
 # Alerts before the latest retraining review count as handled; any from its month on are open.
 since = [r for r in seen if r["breaches"] and (last_review is None or r["month"] >= last_review)]
 prev = seen[-2] if len(seen) > 1 else None
-tiles = st.columns(5)
-tiles[0].metric(
-    "Applications this month", f"{report['loans']:,}",
+# A grid (see .st-key-sim-tiles in common.py): 5 tiles in a row when there is room,
+# fewer per row on laptops with the sidebar open, one per row on phones.
+tiles = st.container(key="sim-tiles")
+tiles.metric(
+    "Applications", f"{report['loans']:,}",
     f"{report['loans'] - prev['loans']:+,}" if prev else None,
     delta_color="off", chart_data=[r["loans"] for r in seen], chart_type="area",
 )  # fmt: skip
-tiles[1].metric(
-    "Mean predicted PD", f"{report['mean_pd']:.1%}",
+tiles.metric(
+    "Mean PD", f"{report['mean_pd']:.1%}",
     f"{(report['mean_pd'] - prev['mean_pd']) * 100:+.1f} pts" if prev else None,
     delta_color="inverse", chart_data=[r["mean_pd"] for r in seen], chart_type="area",
 )  # fmt: skip
-tiles[2].metric(
+tiles.metric(
     "Score PSI", f"{report['score_psi']:.3f}", report["score_status"].capitalize(),
     delta_color={"stable": "green", "watch": "orange", "action": "red"}[report["score_status"]],
     delta_arrow="off", chart_data=[r["score_psi"] for r in seen], chart_type="area",
 )  # fmt: skip
-tiles[3].metric(
-    "Alerts since last review",
+tiles.metric(
+    "Open alerts",
     len(since),
     help="Months with a threshold breach since the last retraining review.",
 )
-tiles[4].metric(
+tiles.metric(
     "Early-default KS", f"{report['performance']['early_ks']:.3f}",
     label(report["performance"]["cohort_month"]), delta_color="off", delta_arrow="off",
     help=f"Ranking power on loans issued {LAG} months ago, whose early-default labels have "
