@@ -1,0 +1,43 @@
+# NOT ACTIVE YET: the project is local only. Retraining runs locally with
+#   python -m credit_risk.retrain --month YYYY-MM
+# The pull request carries the comparison table. After a human merges it, they run
+#   python -m credit_risk.retrain --promote
+name: retrain
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: Month of the drift alert (YYYY-MM)
+        required: true
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MONTH: ${{ inputs.month }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt -e .
+      - name: Download models and data
+        run: |
+          echo "TODO: download models/ and data/processed/features.parquet"
+          exit 1
+      - run: python -m credit_risk.retrain --month "$MONTH"
+      - name: Open a pull request if the challenger won
+        run: |
+          if [ -f models/challenger.joblib ]; then
+            # TODO: upload models/challenger.joblib to the model store
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git checkout -b "retrain-$MONTH"
+            git add monitoring/retrain
+            git commit -m "Challenger for $MONTH"
+            git push -u origin "retrain-$MONTH"
+            gh pr create --title "Challenger for $MONTH" --body-file "monitoring/retrain/$MONTH.md"
+          fi

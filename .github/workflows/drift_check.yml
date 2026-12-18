@@ -1,0 +1,39 @@
+# NOT ACTIVE YET: the project is local only. Monitoring runs locally with
+#   python -m credit_risk.monitor
+# To go online: host models/ and data/processed/features.parquet (for example on the
+# Hugging Face Hub), fill in the download step, then add a weekly schedule trigger.
+name: drift_check
+on: workflow_dispatch
+permissions:
+  contents: write
+  issues: write
+  actions: write
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt -e .
+      - name: Download models and data
+        run: |
+          echo "TODO: download models/ and data/processed/features.parquet"
+          exit 1
+      - run: python -m credit_risk.monitor --months 1
+      - name: Commit the report
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add monitoring
+          git diff --cached --quiet || (git commit -m "Add drift report" && git push)
+      - name: Open an issue and start retraining if this month breached
+        run: |
+          month=$(python -c "import pathlib; print(max(p.stem for p in pathlib.Path('monitoring/reports').glob('*.json')))")
+          if [ -f "monitoring/alerts/$month.md" ]; then
+            gh issue create --title "Drift alert $month" --body-file "monitoring/alerts/$month.md"
+            gh workflow run retrain.yml -f month="$month"
+          fi
