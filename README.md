@@ -1,5 +1,7 @@
 # Credit Risk Model
 
+[![Live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://credit-risk-sangram.streamlit.app/) [![CI](https://github.com/Sangram-More/credit-risk-model/actions/workflows/ci.yml/badge.svg)](https://github.com/Sangram-More/credit-risk-model/actions/workflows/ci.yml)
+
 Estimates the probability that a LendingClub applicant will default (PD), and covers the full
 model lifecycle: calibration, grades, reason codes, a demo app, drift monitoring and
 human-approved retraining.
@@ -22,7 +24,7 @@ post-issue columns. This model uses none of them (see [docs/decisions.md](docs/d
 
 ## Try it
 
-**Live demo:** _link added after deployment_
+**Live demo: [credit-risk-sangram.streamlit.app](https://credit-risk-sangram.streamlit.app/)** (free hosting: if it has been idle, click "wake up" and wait about 30 seconds)
 
 Or run the app on your own machine. The trained models and monitoring reports are in the repo,
 so no data download is needed for this:
