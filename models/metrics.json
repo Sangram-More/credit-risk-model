@@ -1,0 +1,84 @@
+{
+  "champion": "lightgbm",
+  "lgd": 0.5065745405469384,
+  "lightgbm_params": {
+    "params": {
+      "learning_rate": 0.029586647449407127,
+      "num_leaves": 60,
+      "min_child_samples": 523,
+      "colsample_bytree": 0.9588916820561995,
+      "subsample": 0.6067179561939144,
+      "subsample_freq": 1,
+      "reg_lambda": 23.461661015120765
+    },
+    "n_trees": 397
+  },
+  "results": {
+    "scorecard": {
+      "calibrator": "Platt",
+      "calibration_brier": {
+        "platt": 0.11622555265935612,
+        "isotonic": 0.11626937149506365
+      },
+      "calib_auc": 0.6651647597667545,
+      "oot": {
+        "loans": 282787,
+        "default_rate": 0.14883640337073487,
+        "mean_pd": 0.1371654992136567,
+        "auc": 0.6698945776973861,
+        "gini": 0.3397891553947723,
+        "ks": 0.2467146382524959,
+        "brier": 0.12103972271160654,
+        "at_cutoff": {
+          "cutoff": 0.17044884274045288,
+          "approval_rate": 0.7190853893566536,
+          "precision": 0.247661727866665,
+          "recall": 0.4674380479460192,
+          "approved_default_rate": 0.11022975391938943
+        }
+      }
+    },
+    "lightgbm": {
+      "calibrator": "Platt",
+      "calibration_brier": {
+        "platt": 0.11518001613139635,
+        "isotonic": 0.11519181668234099
+      },
+      "calib_auc": 0.680646986241406,
+      "oot": {
+        "loans": 282787,
+        "default_rate": 0.14883640337073487,
+        "mean_pd": 0.1395309485562367,
+        "auc": 0.6861282963089509,
+        "gini": 0.3722565926179018,
+        "ks": 0.271782009745252,
+        "brier": 0.11977006054945095,
+        "at_cutoff": {
+          "cutoff": 0.1699766341170911,
+          "approval_rate": 0.7059341483165775,
+          "precision": 0.25447942470958895,
+          "recall": 0.5027917032953978,
+          "approved_default_rate": 0.10482945864578794
+        }
+      }
+    }
+  },
+  "scorecard_coefficients": {
+    "annual_inc": -0.4800737301247645,
+    "dti": -0.3847516452734935,
+    "fico": -0.5821751008989284,
+    "loan_to_income": -0.8203257987869889,
+    "inq_last_6mths": -0.48728854938199173,
+    "revol_bal": -0.13643716375872328,
+    "revol_util": -0.23252329548822984,
+    "mort_acc": -0.10693042244706194,
+    "bc_util": -0.38961443638100174,
+    "acc_open_past_24mths": -0.9297094054026618,
+    "mo_sin_old_rev_tl_op": -0.3585570741535423,
+    "mths_since_recent_inq": -0.5386699253637445,
+    "avg_cur_bal": -0.3151668619079912,
+    "percent_bc_gt_75": -0.31604082242150533,
+    "home_ownership": -0.2852902584275482,
+    "purpose": -0.9359839266909608
+  }
+}
