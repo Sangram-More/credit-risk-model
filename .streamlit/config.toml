@@ -1,0 +1,19 @@
+[client]
+showSidebarNavigation = false   # the app draws its own navigation (common.sidebar)
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#2563eb"
+backgroundColor = "#f6f8fb"
+secondaryBackgroundColor = "#eef2f7"
+textColor = "#0f172a"
+borderColor = "#e2e8f0"
+baseRadius = "10px"
+font = "sans-serif"
+
+[theme.sidebar]
+backgroundColor = "#0f1b33"
+secondaryBackgroundColor = "#1b2a4a"
+textColor = "#e2e8f0"
+borderColor = "#243556"

@@ -1,0 +1,13 @@
+# What the web app needs (Streamlit Community Cloud reads this file).
+# To train, monitor and test, install ../requirements.txt instead.
+joblib==1.6.0
+lightgbm==4.7.0
+numpy==2.4.6
+pandas==2.3.3
+pandera==0.36.0
+plotly==7.2.0
+pyarrow==26.0.1
+PyYAML==6.0.4
+scikit-learn==1.9.1
+shap==0.51.0
+streamlit==1.68.0
